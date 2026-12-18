@@ -150,8 +150,15 @@
       font-weight: 600;
       cursor: pointer;
     }
+    .btn-sm { padding: 6px 12px; font-size: 0.82rem; }
     .btn-primary { background: #0f172a; color: #fff; }
     .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: var(--bg); }
     .btn-danger { background: var(--danger-soft); color: var(--danger); }
 
     .msg { font-size: 0.85rem; color: var(--muted); }
@@ -189,6 +196,9 @@
     .lead-niraj { background: var(--niraj-soft); color: var(--niraj); }
     .lead-satyansh { background: var(--satyansh-soft); color: var(--satyansh); }
     .lead-tie { background: var(--bg); color: var(--muted); }
+    .pill-ok { background: var(--ok-soft); color: var(--ok); }
+    .pill-warn { background: var(--warn-soft); color: var(--warn); }
+    .pill-err { background: var(--danger-soft); color: var(--danger); }
 
     .bars { display: flex; flex-direction: column; gap: 10px; }
     .bar-head {
@@ -196,6 +206,8 @@
       justify-content: space-between;
       font-size: 0.83rem;
       margin-bottom: 4px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .bar-subj { font-weight: 600; }
     .bar-nums { color: var(--muted); }
@@ -211,6 +223,63 @@
     }
     .bar-fill-n { height: 100%; background: var(--niraj); border-radius: 999px; transition: width 0.25s; }
     .bar-fill-s { height: 100%; background: var(--satyansh); border-radius: 999px; transition: width 0.25s; }
+
+    /* Targets & Deadlines */
+    .targets-form {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .target-edit-row {
+      display: grid;
+      grid-template-columns: 120px 1fr 1.2fr;
+      gap: 10px;
+      align-items: end;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .target-edit-row:last-of-type { border-bottom: none; }
+    .target-edit-name { font-size: 0.9rem; font-weight: 700; padding-bottom: 9px; }
+
+    @media (max-width: 560px) {
+      .target-edit-row { grid-template-columns: 1fr 1fr; }
+      .target-edit-name { grid-column: 1 / -1; padding-bottom: 0; }
+    }
+
+    .targets-list { display: flex; flex-direction: column; gap: 10px; }
+    .target-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: #fcfdff;
+    }
+    .target-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .target-name { font-size: 0.95rem; font-weight: 700; }
+    .target-meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; }
+    .target-empty { font-size: 0.82rem; color: var(--muted); }
+    .target-person-row { margin-top: 6px; }
+    .target-person-row:first-child { margin-top: 0; }
+    .target-person-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 3px;
+    }
+    .target-person-head b.n { color: var(--niraj); }
+    .target-person-head b.s { color: var(--satyansh); }
+    .target-pace { color: var(--muted); font-size: 0.78rem; }
 
     .section-title { font-size: 0.95rem; font-weight: 700; }
     .hint { font-size: 0.78rem; color: var(--muted); }
@@ -313,6 +382,62 @@
 
     <section class="card">
       <div class="row-between">
+        <div>
+          <span class="section-title">Subject Targets &amp; Deadlines</span>
+          <div class="hint">Progress hamesha overall (saare dates ke) hours se calculate hota hai</div>
+        </div>
+        <button type="button" id="toggleTargetsBtn" class="btn btn-outline btn-sm">Edit Targets</button>
+      </div>
+
+      <form id="targetsForm" class="targets-form" hidden>
+        <div class="target-edit-row">
+          <div class="target-edit-name">DSA</div>
+          <div>
+            <label for="tgtDsaHours">Total Hours</label>
+            <input type="number" id="tgtDsaHours" min="0" max="5000" step="any" placeholder="e.g. 120" inputmode="decimal" />
+          </div>
+          <div>
+            <label for="tgtDsaDate">Deadline</label>
+            <input type="date" id="tgtDsaDate" />
+          </div>
+        </div>
+
+        <div class="target-edit-row">
+          <div class="target-edit-name">Discrete Math</div>
+          <div>
+            <label for="tgtDmHours">Total Hours</label>
+            <input type="number" id="tgtDmHours" min="0" max="5000" step="any" placeholder="e.g. 80" inputmode="decimal" />
+          </div>
+          <div>
+            <label for="tgtDmDate">Deadline</label>
+            <input type="date" id="tgtDmDate" />
+          </div>
+        </div>
+
+        <div class="target-edit-row">
+          <div class="target-edit-name">Engg Math</div>
+          <div>
+            <label for="tgtEmHours">Total Hours</label>
+            <input type="number" id="tgtEmHours" min="0" max="5000" step="any" placeholder="e.g. 90" inputmode="decimal" />
+          </div>
+          <div>
+            <label for="tgtEmDate">Deadline</label>
+            <input type="date" id="tgtEmDate" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="saveTargetsBtn" class="btn btn-primary btn-sm">Save Targets</button>
+          <button type="button" id="cancelTargetsBtn" class="btn btn-outline btn-sm">Close</button>
+          <span id="targetMsg" class="msg"></span>
+        </div>
+      </form>
+
+      <div id="targetsList" class="targets-list"></div>
+    </section>
+
+    <section class="card">
+      <div class="row-between">
         <span class="section-title">Date-wise Log</span>
         <span class="hint">Edit karne ke liye kisi row par click karein</span>
       </div>
@@ -366,6 +491,12 @@
       measurementId: "G-MNK8VPQXTT"
     };
 
+    const SUBJECTS = [
+      { key: "dsa", label: "DSA", hId: "tgtDsaHours", dId: "tgtDsaDate" },
+      { key: "dm",  label: "Discrete Math", hId: "tgtDmHours", dId: "tgtDmDate" },
+      { key: "em",  label: "Engg Math", hId: "tgtEmHours", dId: "tgtEmDate" }
+    ];
+
     const syncBadge = document.getElementById("syncBadge");
     const studyForm = document.getElementById("studyForm");
     const dateInput = document.getElementById("dateInput");
@@ -381,11 +512,19 @@
     const barsWrap = document.getElementById("barsWrap");
     const logBody = document.getElementById("logBody");
 
+    const toggleTargetsBtn = document.getElementById("toggleTargetsBtn");
+    const targetsForm = document.getElementById("targetsForm");
+    const saveTargetsBtn = document.getElementById("saveTargetsBtn");
+    const cancelTargetsBtn = document.getElementById("cancelTargetsBtn");
+    const targetMsg = document.getElementById("targetMsg");
+    const targetsList = document.getElementById("targetsList");
+
     const personBtns = document.querySelectorAll(".person-btn");
     const rangeBtns = document.querySelectorAll(".range-btn");
 
     const r2 = (n) => Number((Number(n) || 0).toFixed(2));
     const fmt = (n) => String(r2(n));
+    const fmt1 = (n) => String(Number((Number(n) || 0).toFixed(1)));
 
     function getTodayLocal() {
       const now = new Date();
@@ -393,8 +532,15 @@
     }
 
     function fmtDate(iso) {
+      if (!iso) return "";
       const [y, m, d] = iso.split("-").map(Number);
       return new Date(y, m - 1, d).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "2-digit" });
+    }
+
+    function diffDaysLocal(fromIso, toIso) {
+      const [fy, fm, fd] = fromIso.split("-").map(Number);
+      const [ty, tm, td] = toIso.split("-").map(Number);
+      return Math.round((Date.UTC(ty, tm - 1, td) - Date.UTC(fy, fm - 1, fd)) / 86400000);
     }
 
     function setBadge(text, cls) {
@@ -402,23 +548,31 @@
       syncBadge.className = `badge ${cls}`;
     }
 
-    function setMsg(text, cls = "") {
-      msgText.textContent = text;
-      msgText.className = `msg ${cls}`;
+    function setMsg(el, text, cls = "") {
+      el.textContent = text;
+      el.className = `msg ${cls}`;
     }
 
-    function parseHrs(val) {
+    function parseNum(val, maxVal) {
       if (val === "" || val === null || val === undefined) return 0;
       const n = Number(val);
-      if (!Number.isFinite(n) || n < 0 || n > 24) return NaN;
+      if (!Number.isFinite(n) || n < 0 || n > maxVal) return NaN;
       return r2(n);
     }
 
     let currentPerson = localStorage.getItem("study_person") === "satyansh" ? "satyansh" : "niraj";
     let currentRange = "month";
     const logs = new Map();
+    const targets = {
+      dsa: { totalHours: 0, deadline: "" },
+      dm:  { totalHours: 0, deadline: "" },
+      em:  { totalHours: 0, deadline: "" }
+    };
+    let targetsError = "";
+    let closeTargetsTimer = null;
     let firstLoadDone = false;
     let formDirty = false;
+    let targetsDirty = false;
     let db = null;
 
     dateInput.value = getTodayLocal();
@@ -453,6 +607,145 @@
       }
     }
 
+    function fillTargetsForm() {
+      for (const s of SUBJECTS) {
+        const t = targets[s.key];
+        document.getElementById(s.hId).value = t.totalHours > 0 ? t.totalHours : "";
+        document.getElementById(s.dId).value = t.deadline || "";
+      }
+    }
+
+    function renderTargets(allSums) {
+      const todayIso = getTodayLocal();
+      targetsList.replaceChildren();
+
+      if (targetsError) {
+        const errEl = document.createElement("div");
+        errEl.className = "msg err";
+        errEl.textContent = `Targets sync error: ${targetsError} (Firebase Rules check karein)`;
+        targetsList.append(errEl);
+      }
+
+      for (const s of SUBJECTS) {
+        const t = targets[s.key];
+        const totalTarget = r2(t.totalHours || 0);
+        const deadline = t.deadline || "";
+        const nDone = r2(allSums.niraj[s.key]);
+        const sDone = r2(allSums.satyansh[s.key]);
+
+        const card = document.createElement("div");
+        card.className = "target-card";
+
+        const top = document.createElement("div");
+        top.className = "target-top";
+
+        const nameEl = document.createElement("span");
+        nameEl.className = "target-name";
+        nameEl.textContent = s.label;
+        top.append(nameEl);
+
+        let daysDiff = null;
+        if (deadline) {
+          daysDiff = diffDaysLocal(todayIso, deadline);
+          const pill = document.createElement("span");
+          const bothDone = totalTarget > 0 && nDone >= totalTarget && sDone >= totalTarget;
+
+          if (bothDone) {
+            pill.className = "pill-lead pill-ok";
+            pill.textContent = "Dono Complete";
+          } else if (daysDiff > 0) {
+            pill.className = daysDiff <= 7 ? "pill-lead pill-warn" : "pill-lead";
+            pill.textContent = `${daysDiff} din bache`;
+          } else if (daysDiff === 0) {
+            pill.className = "pill-lead pill-warn";
+            pill.textContent = "Aaj deadline";
+          } else {
+            pill.className = "pill-lead pill-err";
+            pill.textContent = `${Math.abs(daysDiff)} din overdue`;
+          }
+          top.append(pill);
+        }
+
+        card.append(top);
+
+        if (totalTarget <= 0 && !deadline) {
+          const empty = document.createElement("div");
+          empty.className = "target-empty";
+          empty.textContent = `Target / Deadline set nahi hai (Abhi: N ${fmt(nDone)}h · S ${fmt(sDone)}h)`;
+          card.append(empty);
+          targetsList.append(card);
+          continue;
+        }
+
+        const metaParts = [];
+        if (totalTarget > 0) metaParts.push(`Target: ${fmt(totalTarget)}h`);
+        if (deadline) metaParts.push(`Deadline: ${fmtDate(deadline)}`);
+        const metaEl = document.createElement("div");
+        metaEl.className = "target-meta";
+        metaEl.textContent = metaParts.join("  •  ");
+        card.append(metaEl);
+
+        if (totalTarget > 0) {
+          const people = [
+            { cls: "n", label: "Niraj", done: nDone, fillCls: "bar-fill-n" },
+            { cls: "s", label: "Satyansh", done: sDone, fillCls: "bar-fill-s" }
+          ];
+          for (const p of people) {
+            const rem = r2(Math.max(0, totalTarget - p.done));
+            const pct = Math.round((p.done / totalTarget) * 100);
+            const barPct = Math.min(100, pct);
+
+            const row = document.createElement("div");
+            row.className = "target-person-row";
+
+            const head = document.createElement("div");
+            head.className = "target-person-head";
+
+            const left = document.createElement("span");
+            const nameB = document.createElement("b");
+            nameB.className = p.cls;
+            nameB.textContent = `${p.label}: `;
+            left.append(nameB, `${fmt(p.done)}/${fmt(totalTarget)}h (${pct}%)`);
+
+            const right = document.createElement("span");
+            right.className = "target-pace";
+            if (rem <= 0) {
+              right.textContent = "Complete ✓";
+            } else if (deadline && daysDiff !== null) {
+              if (daysDiff > 0) {
+                right.textContent = `${fmt(rem)}h baki • ${fmt1(rem / daysDiff)}h/din`;
+              } else if (daysDiff === 0) {
+                right.textContent = `${fmt(rem)}h baki (aaj)`;
+              } else {
+                right.textContent = `${fmt(rem)}h baki`;
+              }
+            } else {
+              right.textContent = `${fmt(rem)}h baki`;
+            }
+
+            head.append(left, right);
+
+            const track = document.createElement("div");
+            track.className = "bar-track";
+            const fill = document.createElement("div");
+            fill.className = p.fillCls;
+            fill.style.width = `${barPct}%`;
+            track.append(fill);
+
+            row.append(head, track);
+            card.append(row);
+          }
+        } else {
+          const onlyDate = document.createElement("div");
+          onlyDate.className = "target-empty";
+          onlyDate.textContent = `Abhi padha hua: Niraj ${fmt(nDone)}h  ·  Satyansh ${fmt(sDone)}h (Total hours set karne par % aur daily pace dikhega)`;
+          card.append(onlyDate);
+        }
+
+        targetsList.append(card);
+      }
+    }
+
     function render() {
       const thisMonth = getTodayLocal().slice(0, 7);
       const datesSet = new Set();
@@ -461,8 +754,19 @@
         niraj: { dsa: 0, dm: 0, em: 0, tot: 0 },
         satyansh: { dsa: 0, dm: 0, em: 0, tot: 0 }
       };
+      const allSums = {
+        niraj: { dsa: 0, dm: 0, em: 0 },
+        satyansh: { dsa: 0, dm: 0, em: 0 }
+      };
 
       for (const entry of logs.values()) {
+        const a = allSums[entry.person];
+        if (a) {
+          a.dsa = r2(a.dsa + entry.dsa);
+          a.dm = r2(a.dm + entry.dm);
+          a.em = r2(a.em + entry.em);
+        }
+
         if (currentRange === "month" && !entry.date.startsWith(thisMonth)) continue;
         datesSet.add(entry.date);
         const s = sums[entry.person];
@@ -487,15 +791,10 @@
         leadBadge.className = "pill-lead lead-tie";
       }
 
-      const subjects = [
-        ["DSA", "dsa"],
-        ["Discrete Math", "dm"],
-        ["Engg Math", "em"]
-      ];
       barsWrap.replaceChildren();
-      for (const [label, key] of subjects) {
-        const nv = sums.niraj[key];
-        const sv = sums.satyansh[key];
+      for (const s of SUBJECTS) {
+        const nv = sums.niraj[s.key];
+        const sv = sums.satyansh[s.key];
         const maxV = Math.max(nv, sv, 1);
 
         const item = document.createElement("div");
@@ -504,7 +803,7 @@
 
         const subjSpan = document.createElement("span");
         subjSpan.className = "bar-subj";
-        subjSpan.textContent = label;
+        subjSpan.textContent = s.label;
 
         const numSpan = document.createElement("span");
         numSpan.className = "bar-nums";
@@ -527,6 +826,8 @@
         item.append(head, trackN, trackS);
         barsWrap.append(item);
       }
+
+      renderTargets(allSums);
 
       const dates = Array.from(datesSet).sort((a, b) => b.localeCompare(a));
       logBody.replaceChildren();
@@ -584,7 +885,7 @@
           formDirty = false;
           fillForm();
           render();
-          setMsg(`${fmtDate(dt)} (${currentPerson === "niraj" ? "Niraj" : "Satyansh"}) load ho gaya.`);
+          setMsg(msgText, `${fmtDate(dt)} (${currentPerson === "niraj" ? "Niraj" : "Satyansh"}) load ho gaya.`);
           window.scrollTo({ top: 0, behavior: "smooth" });
         });
 
@@ -599,7 +900,7 @@
         updatePersonUI();
         formDirty = false;
         fillForm();
-        setMsg("");
+        setMsg(msgText, "");
       });
     });
 
@@ -615,12 +916,37 @@
       formDirty = false;
       fillForm();
       render();
-      setMsg("");
+      setMsg(msgText, "");
     });
 
     [dsaInput, dmInput, emInput].forEach((el) => {
       el.addEventListener("input", () => { formDirty = true; });
     });
+
+    toggleTargetsBtn.addEventListener("click", () => {
+      if (closeTargetsTimer) { clearTimeout(closeTargetsTimer); closeTargetsTimer = null; }
+      const opening = targetsForm.hidden;
+      targetsForm.hidden = !opening;
+      toggleTargetsBtn.textContent = opening ? "Hide Form" : "Edit Targets";
+      if (opening) {
+        targetsDirty = false;
+        fillTargetsForm();
+        setMsg(targetMsg, "");
+      }
+    });
+
+    cancelTargetsBtn.addEventListener("click", () => {
+      if (closeTargetsTimer) { clearTimeout(closeTargetsTimer); closeTargetsTimer = null; }
+      targetsForm.hidden = true;
+      toggleTargetsBtn.textContent = "Edit Targets";
+      targetsDirty = false;
+      setMsg(targetMsg, "");
+    });
+
+    for (const s of SUBJECTS) {
+      document.getElementById(s.hId).addEventListener("input", () => { targetsDirty = true; });
+      document.getElementById(s.dId).addEventListener("input", () => { targetsDirty = true; });
+    }
 
     updatePersonUI();
     updateRangeUI();
@@ -646,12 +972,38 @@
         },
         (err) => {
           setBadge("Sync Error", "badge-err");
-          setMsg(`Firestore error: ${err.message}`, "err");
+          setMsg(msgText, `Firestore error: ${err.message}`, "err");
+        }
+      );
+
+      onSnapshot(
+        collection(db, "subject_targets"),
+        (snap) => {
+          targetsError = "";
+          targets.dsa = { totalHours: 0, deadline: "" };
+          targets.dm = { totalHours: 0, deadline: "" };
+          targets.em = { totalHours: 0, deadline: "" };
+          snap.forEach((d) => {
+            const data = d.data();
+            if (targets[d.id]) {
+              targets[d.id] = {
+                totalHours: Number(data.totalHours) || 0,
+                deadline: typeof data.deadline === "string" ? data.deadline : ""
+              };
+            }
+          });
+          if (!targetsDirty) fillTargetsForm();
+          render();
+        },
+        (err) => {
+          targetsError = err.message;
+          setMsg(targetMsg, `Targets sync error: ${err.message}`, "err");
+          render();
         }
       );
     } catch (err) {
       setBadge("Init Error", "badge-err");
-      setMsg(`Setup error: ${err.message}`, "err");
+      setMsg(msgText, `Setup error: ${err.message}`, "err");
     }
 
     studyForm.addEventListener("submit", async (e) => {
@@ -659,18 +1011,18 @@
       if (!db) return;
 
       const date = dateInput.value;
-      const dsa = parseHrs(dsaInput.value);
-      const dm = parseHrs(dmInput.value);
-      const em = parseHrs(emInput.value);
+      const dsa = parseNum(dsaInput.value, 24);
+      const dm = parseNum(dmInput.value, 24);
+      const em = parseNum(emInput.value, 24);
 
-      if (!date) { setMsg("Pehle date chunein.", "err"); return; }
+      if (!date) { setMsg(msgText, "Pehle date chunein.", "err"); return; }
       if ([dsa, dm, em].some((v) => Number.isNaN(v))) {
-        setMsg("Sirf 0 se 24 ke beech valid number dalein.", "err");
+        setMsg(msgText, "Sirf 0 se 24 ke beech valid number dalein.", "err");
         return;
       }
 
       saveBtn.disabled = true;
-      setMsg("Saving...");
+      setMsg(msgText, "Saving...");
       try {
         const docId = `${date}_${currentPerson}`;
         await setDoc(doc(db, "study_logs", docId), {
@@ -682,9 +1034,9 @@
           updatedAt: Date.now()
         });
         formDirty = false;
-        setMsg(`Saved! (${fmtDate(date)} — ${currentPerson === "niraj" ? "Niraj" : "Satyansh"})`, "ok");
+        setMsg(msgText, `Saved! (${fmtDate(date)} — ${currentPerson === "niraj" ? "Niraj" : "Satyansh"})`, "ok");
       } catch (err) {
-        setMsg(`Save failed: ${err.message}`, "err");
+        setMsg(msgText, `Save failed: ${err.message}`, "err");
       } finally {
         saveBtn.disabled = false;
       }
@@ -695,16 +1047,65 @@
       const docId = `${dateInput.value}_${currentPerson}`;
       if (!logs.has(docId)) return;
       deleteBtn.disabled = true;
-      setMsg("Deleting...");
+      setMsg(msgText, "Deleting...");
       try {
         await deleteDoc(doc(db, "study_logs", docId));
         formDirty = false;
         fillForm();
-        setMsg("Entry deleted.", "ok");
+        setMsg(msgText, "Entry deleted.", "ok");
       } catch (err) {
-        setMsg(`Delete failed: ${err.message}`, "err");
+        setMsg(msgText, `Delete failed: ${err.message}`, "err");
       } finally {
         deleteBtn.disabled = false;
+      }
+    });
+
+    targetsForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!db) return;
+
+      const updates = [];
+      for (const s of SUBJECTS) {
+        const totalHours = parseNum(document.getElementById(s.hId).value, 5000);
+        const deadline = document.getElementById(s.dId).value || "";
+        if (Number.isNaN(totalHours)) {
+          setMsg(targetMsg, `${s.label} ke liye 0 se 5000 ke beech number dalein.`, "err");
+          return;
+        }
+        if (deadline && !/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(deadline)) {
+          setMsg(targetMsg, `${s.label} ki date sahi nahi hai.`, "err");
+          return;
+        }
+        updates.push({ subject: s.key, totalHours, deadline });
+      }
+
+      saveTargetsBtn.disabled = true;
+      setMsg(targetMsg, "Saving targets...");
+      try {
+        const now = Date.now();
+        await Promise.all(
+          updates.map((u) =>
+            setDoc(doc(db, "subject_targets", u.subject), {
+              subject: u.subject,
+              totalHours: u.totalHours,
+              deadline: u.deadline,
+              updatedAt: now
+            })
+          )
+        );
+        targetsDirty = false;
+        setMsg(targetMsg, "Targets saved!", "ok");
+        if (closeTargetsTimer) clearTimeout(closeTargetsTimer);
+        closeTargetsTimer = setTimeout(() => {
+          targetsForm.hidden = true;
+          toggleTargetsBtn.textContent = "Edit Targets";
+          setMsg(targetMsg, "");
+          closeTargetsTimer = null;
+        }, 700);
+      } catch (err) {
+        setMsg(targetMsg, `Save failed: ${err.message} (Firestore Rules check karein)`, "err");
+      } finally {
+        saveTargetsBtn.disabled = false;
       }
     });
   </script>
