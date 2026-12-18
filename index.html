@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Hours — Niraj &amp; Satyansh</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --niraj: #0f766e;
+      --niraj-soft: #ccfbf1;
+      --satyansh: #3730a3;
+      --satyansh-soft: #e0e7ff;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      line-height: 1.4;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 2px;
+    }
+
+    header h1 { font-size: 1.25rem; font-weight: 700; }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge-ok { background: var(--ok-soft); color: var(--ok); }
+    .badge-wait { background: var(--warn-soft); color: var(--warn); }
+    .badge-err { background: var(--danger-soft); color: var(--danger); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .row-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .toggle-group {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .toggle-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .toggle-btn.active-niraj { background: var(--niraj); color: #fff; }
+    .toggle-btn.active-satyansh { background: var(--satyansh); color: #fff; }
+    .toggle-btn.active-range { background: #1e293b; color: #fff; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1.3fr repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input[type="date"],
+    input[type="number"] {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #fff;
+    }
+
+    input:focus { outline: 2px solid #94a3b8; border-color: transparent; }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: #0f172a; color: #fff; }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); }
+
+    .msg { font-size: 0.85rem; color: var(--muted); }
+    .msg.ok { color: var(--ok); }
+    .msg.err { color: var(--danger); }
+
+    .totals {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .stat-box.niraj { border-left: 4px solid var(--niraj); background: #f0fdfa; }
+    .stat-box.satyansh { border-left: 4px solid var(--satyansh); background: #eef2ff; }
+
+    .stat-name { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+    .stat-val { font-size: 1.5rem; font-weight: 700; margin-top: 2px; }
+    .stat-box.niraj .stat-val { color: var(--niraj); }
+    .stat-box.satyansh .stat-val { color: var(--satyansh); }
+
+    .pill-lead {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .lead-niraj { background: var(--niraj-soft); color: var(--niraj); }
+    .lead-satyansh { background: var(--satyansh-soft); color: var(--satyansh); }
+    .lead-tie { background: var(--bg); color: var(--muted); }
+
+    .bars { display: flex; flex-direction: column; gap: 10px; }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.83rem;
+      margin-bottom: 4px;
+    }
+    .bar-subj { font-weight: 600; }
+    .bar-nums { color: var(--muted); }
+    .bar-nums b.n { color: var(--niraj); }
+    .bar-nums b.s { color: var(--satyansh); }
+
+    .bar-track {
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 3px;
+    }
+    .bar-fill-n { height: 100%; background: var(--niraj); border-radius: 999px; transition: width 0.25s; }
+    .bar-fill-s { height: 100%; background: var(--satyansh); border-radius: 999px; transition: width 0.25s; }
+
+    .section-title { font-size: 0.95rem; font-weight: 700; }
+    .hint { font-size: 0.78rem; color: var(--muted); }
+
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      min-width: 600px;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    th, td {
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      white-space: nowrap;
+    }
+    thead tr:first-child th { font-size: 0.78rem; color: var(--muted); background: #f8fafc; }
+    thead tr:nth-child(2) th { font-size: 0.75rem; background: #f8fafc; }
+    th.hn { color: var(--niraj) !important; }
+    th.hs { color: var(--satyansh) !important; }
+    td.date-col, th.date-col { text-align: left; padding-left: 8px; font-weight: 600; }
+    td.tot-n { font-weight: 700; color: var(--niraj); background: #f0fdfa; }
+    td.tot-s { font-weight: 700; color: var(--satyansh); background: #eef2ff; }
+    tbody tr.data-row { cursor: pointer; }
+    tbody tr.data-row:hover { background: #f8fafc; }
+    tbody tr.selected-row { outline: 2px solid #94a3b8; outline-offset: -2px; }
+    td.empty { padding: 20px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Study Hours — Niraj &amp; Satyansh</h1>
+      <span id="syncBadge" class="badge badge-wait">Connecting...</span>
+    </header>
+
+    <section class="card">
+      <div class="row-between">
+        <div class="toggle-group">
+          <button type="button" class="toggle-btn person-btn" data-person="niraj">Niraj</button>
+          <button type="button" class="toggle-btn person-btn" data-person="satyansh">Satyansh</button>
+        </div>
+        <span class="hint">Date aur teeno subjects ke hours dalein</span>
+      </div>
+
+      <form id="studyForm">
+        <div class="form-grid">
+          <div>
+            <label for="dateInput">Date</label>
+            <input type="date" id="dateInput" required />
+          </div>
+          <div>
+            <label for="dsaInput">DSA (hrs)</label>
+            <input type="number" id="dsaInput" min="0" max="24" step="any" placeholder="0" inputmode="decimal" />
+          </div>
+          <div>
+            <label for="dmInput">Discrete Math (hrs)</label>
+            <input type="number" id="dmInput" min="0" max="24" step="any" placeholder="0" inputmode="decimal" />
+          </div>
+          <div>
+            <label for="emInput">Engg Math (hrs)</label>
+            <input type="number" id="emInput" min="0" max="24" step="any" placeholder="0" inputmode="decimal" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="saveBtn" class="btn btn-primary">Save Hours</button>
+          <button type="button" id="deleteBtn" class="btn btn-danger" hidden>Delete Entry</button>
+          <span id="msgText" class="msg"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="row-between">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span class="section-title">Comparison</span>
+          <span id="leadBadge" class="pill-lead lead-tie">Tie</span>
+        </div>
+        <div class="toggle-group">
+          <button type="button" class="toggle-btn range-btn" data-range="month">This Month</button>
+          <button type="button" class="toggle-btn range-btn" data-range="all">All</button>
+        </div>
+      </div>
+
+      <div class="totals">
+        <div class="stat-box niraj">
+          <div class="stat-name">Niraj Total</div>
+          <div id="nirajTotal" class="stat-val">0h</div>
+        </div>
+        <div class="stat-box satyansh">
+          <div class="stat-name">Satyansh Total</div>
+          <div id="satyanshTotal" class="stat-val">0h</div>
+        </div>
+      </div>
+
+      <div id="barsWrap" class="bars"></div>
+    </section>
+
+    <section class="card">
+      <div class="row-between">
+        <span class="section-title">Date-wise Log</span>
+        <span class="hint">Edit karne ke liye kisi row par click karein</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="date-col" rowspan="2">Date</th>
+              <th class="hn" colspan="4">Niraj (hrs)</th>
+              <th class="hs" colspan="4">Satyansh (hrs)</th>
+              <th rowspan="2">Lead</th>
+            </tr>
+            <tr>
+              <th class="hn">DSA</th>
+              <th class="hn">DM</th>
+              <th class="hn">EM</th>
+              <th class="hn">Tot</th>
+              <th class="hs">DSA</th>
+              <th class="hs">DM</th>
+              <th class="hs">EM</th>
+              <th class="hs">Tot</th>
+            </tr>
+          </thead>
+          <tbody id="logBody">
+            <tr><td colspan="10" class="empty">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      deleteDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBWTe-4dn6fMU7cSral6UB0IUCSCAiahVk",
+      authDomain: "study-hours-tracker-8624e.firebaseapp.com",
+      projectId: "study-hours-tracker-8624e",
+      storageBucket: "study-hours-tracker-8624e.firebasestorage.app",
+      messagingSenderId: "57523331020",
+      appId: "1:57523331020:web:492740f0cb6b8737b638769",
+      measurementId: "G-MNK8VPQXTT"
+    };
+
+    const syncBadge = document.getElementById("syncBadge");
+    const studyForm = document.getElementById("studyForm");
+    const dateInput = document.getElementById("dateInput");
+    const dsaInput = document.getElementById("dsaInput");
+    const dmInput = document.getElementById("dmInput");
+    const emInput = document.getElementById("emInput");
+    const saveBtn = document.getElementById("saveBtn");
+    const deleteBtn = document.getElementById("deleteBtn");
+    const msgText = document.getElementById("msgText");
+    const nirajTotalEl = document.getElementById("nirajTotal");
+    const satyanshTotalEl = document.getElementById("satyanshTotal");
+    const leadBadge = document.getElementById("leadBadge");
+    const barsWrap = document.getElementById("barsWrap");
+    const logBody = document.getElementById("logBody");
+
+    const personBtns = document.querySelectorAll(".person-btn");
+    const rangeBtns = document.querySelectorAll(".range-btn");
+
+    const r2 = (n) => Number((Number(n) || 0).toFixed(2));
+    const fmt = (n) => String(r2(n));
+
+    function getTodayLocal() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    }
+
+    function fmtDate(iso) {
+      const [y, m, d] = iso.split("-").map(Number);
+      return new Date(y, m - 1, d).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "2-digit" });
+    }
+
+    function setBadge(text, cls) {
+      syncBadge.textContent = text;
+      syncBadge.className = `badge ${cls}`;
+    }
+
+    function setMsg(text, cls = "") {
+      msgText.textContent = text;
+      msgText.className = `msg ${cls}`;
+    }
+
+    function parseHrs(val) {
+      if (val === "" || val === null || val === undefined) return 0;
+      const n = Number(val);
+      if (!Number.isFinite(n) || n < 0 || n > 24) return NaN;
+      return r2(n);
+    }
+
+    let currentPerson = localStorage.getItem("study_person") === "satyansh" ? "satyansh" : "niraj";
+    let currentRange = "month";
+    const logs = new Map();
+    let firstLoadDone = false;
+    let formDirty = false;
+    let db = null;
+
+    dateInput.value = getTodayLocal();
+
+    function updatePersonUI() {
+      personBtns.forEach((btn) => {
+        btn.classList.remove("active-niraj", "active-satyansh");
+        if (btn.dataset.person === currentPerson) {
+          btn.classList.add(currentPerson === "niraj" ? "active-niraj" : "active-satyansh");
+        }
+      });
+    }
+
+    function updateRangeUI() {
+      rangeBtns.forEach((btn) => {
+        btn.classList.toggle("active-range", btn.dataset.range === currentRange);
+      });
+    }
+
+    function fillForm() {
+      const entry = logs.get(`${dateInput.value}_${currentPerson}`);
+      if (entry) {
+        dsaInput.value = entry.dsa;
+        dmInput.value = entry.dm;
+        emInput.value = entry.em;
+        deleteBtn.hidden = false;
+      } else {
+        dsaInput.value = "";
+        dmInput.value = "";
+        emInput.value = "";
+        deleteBtn.hidden = true;
+      }
+    }
+
+    function render() {
+      const thisMonth = getTodayLocal().slice(0, 7);
+      const datesSet = new Set();
+
+      const sums = {
+        niraj: { dsa: 0, dm: 0, em: 0, tot: 0 },
+        satyansh: { dsa: 0, dm: 0, em: 0, tot: 0 }
+      };
+
+      for (const entry of logs.values()) {
+        if (currentRange === "month" && !entry.date.startsWith(thisMonth)) continue;
+        datesSet.add(entry.date);
+        const s = sums[entry.person];
+        if (!s) continue;
+        s.dsa = r2(s.dsa + entry.dsa);
+        s.dm = r2(s.dm + entry.dm);
+        s.em = r2(s.em + entry.em);
+        s.tot = r2(s.dsa + s.dm + s.em);
+      }
+
+      nirajTotalEl.textContent = `${fmt(sums.niraj.tot)}h`;
+      satyanshTotalEl.textContent = `${fmt(sums.satyansh.tot)}h`;
+
+      if (sums.niraj.tot > sums.satyansh.tot) {
+        leadBadge.textContent = `Niraj +${fmt(sums.niraj.tot - sums.satyansh.tot)}h`;
+        leadBadge.className = "pill-lead lead-niraj";
+      } else if (sums.satyansh.tot > sums.niraj.tot) {
+        leadBadge.textContent = `Satyansh +${fmt(sums.satyansh.tot - sums.niraj.tot)}h`;
+        leadBadge.className = "pill-lead lead-satyansh";
+      } else {
+        leadBadge.textContent = "Tie";
+        leadBadge.className = "pill-lead lead-tie";
+      }
+
+      const subjects = [
+        ["DSA", "dsa"],
+        ["Discrete Math", "dm"],
+        ["Engg Math", "em"]
+      ];
+      barsWrap.replaceChildren();
+      for (const [label, key] of subjects) {
+        const nv = sums.niraj[key];
+        const sv = sums.satyansh[key];
+        const maxV = Math.max(nv, sv, 1);
+
+        const item = document.createElement("div");
+        const head = document.createElement("div");
+        head.className = "bar-head";
+
+        const subjSpan = document.createElement("span");
+        subjSpan.className = "bar-subj";
+        subjSpan.textContent = label;
+
+        const numSpan = document.createElement("span");
+        numSpan.className = "bar-nums";
+        const bn = document.createElement("b"); bn.className = "n"; bn.textContent = `N ${fmt(nv)}h`;
+        const bs = document.createElement("b"); bs.className = "s"; bs.textContent = `S ${fmt(sv)}h`;
+        numSpan.append(bn, "  ·  ", bs);
+
+        head.append(subjSpan, numSpan);
+
+        const trackN = document.createElement("div"); trackN.className = "bar-track";
+        const fillN = document.createElement("div"); fillN.className = "bar-fill-n";
+        fillN.style.width = `${Math.round((nv / maxV) * 100)}%`;
+        trackN.append(fillN);
+
+        const trackS = document.createElement("div"); trackS.className = "bar-track";
+        const fillS = document.createElement("div"); fillS.className = "bar-fill-s";
+        fillS.style.width = `${Math.round((sv / maxV) * 100)}%`;
+        trackS.append(fillS);
+
+        item.append(head, trackN, trackS);
+        barsWrap.append(item);
+      }
+
+      const dates = Array.from(datesSet).sort((a, b) => b.localeCompare(a));
+      logBody.replaceChildren();
+
+      if (dates.length === 0) {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.colSpan = 10;
+        td.className = "empty";
+        td.textContent = currentRange === "month" ? "Is mahine abhi koi entry nahi hai." : "Abhi koi entry nahi hai.";
+        tr.append(td);
+        logBody.append(tr);
+        return;
+      }
+
+      for (const dt of dates) {
+        const n = logs.get(`${dt}_niraj`);
+        const s = logs.get(`${dt}_satyansh`);
+        const nTot = n ? r2(n.dsa + n.dm + n.em) : 0;
+        const sTot = s ? r2(s.dsa + s.dm + s.em) : 0;
+
+        const tr = document.createElement("tr");
+        tr.className = "data-row" + (dt === dateInput.value ? " selected-row" : "");
+
+        const cells = [
+          [fmtDate(dt), "date-col"],
+          [n ? fmt(n.dsa) : "—", ""],
+          [n ? fmt(n.dm) : "—", ""],
+          [n ? fmt(n.em) : "—", ""],
+          [n ? fmt(nTot) : "—", "tot-n"],
+          [s ? fmt(s.dsa) : "—", ""],
+          [s ? fmt(s.dm) : "—", ""],
+          [s ? fmt(s.em) : "—", ""],
+          [s ? fmt(sTot) : "—", "tot-s"]
+        ];
+
+        for (const [val, cls] of cells) {
+          const td = document.createElement("td");
+          if (cls) td.className = cls;
+          td.textContent = val;
+          tr.append(td);
+        }
+
+        const leadTd = document.createElement("td");
+        const span = document.createElement("span");
+        span.className = "pill-lead";
+        if (nTot > sTot) { span.textContent = `N +${fmt(nTot - sTot)}`; span.classList.add("lead-niraj"); }
+        else if (sTot > nTot) { span.textContent = `S +${fmt(sTot - nTot)}`; span.classList.add("lead-satyansh"); }
+        else { span.textContent = "Tie"; span.classList.add("lead-tie"); }
+        leadTd.append(span);
+        tr.append(leadTd);
+
+        tr.addEventListener("click", () => {
+          dateInput.value = dt;
+          formDirty = false;
+          fillForm();
+          render();
+          setMsg(`${fmtDate(dt)} (${currentPerson === "niraj" ? "Niraj" : "Satyansh"}) load ho gaya.`);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        logBody.append(tr);
+      }
+    }
+
+    personBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentPerson = btn.dataset.person;
+        localStorage.setItem("study_person", currentPerson);
+        updatePersonUI();
+        formDirty = false;
+        fillForm();
+        setMsg("");
+      });
+    });
+
+    rangeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentRange = btn.dataset.range;
+        updateRangeUI();
+        render();
+      });
+    });
+
+    dateInput.addEventListener("change", () => {
+      formDirty = false;
+      fillForm();
+      render();
+      setMsg("");
+    });
+
+    [dsaInput, dmInput, emInput].forEach((el) => {
+      el.addEventListener("input", () => { formDirty = true; });
+    });
+
+    updatePersonUI();
+    updateRangeUI();
+    render();
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+
+      onSnapshot(
+        collection(db, "study_logs"),
+        (snap) => {
+          logs.clear();
+          snap.forEach((d) => logs.set(d.id, d.data()));
+          setBadge("Live Synced", "badge-ok");
+          render();
+          if (!firstLoadDone && !formDirty) {
+            fillForm();
+          } else {
+            deleteBtn.hidden = !logs.has(`${dateInput.value}_${currentPerson}`);
+          }
+          firstLoadDone = true;
+        },
+        (err) => {
+          setBadge("Sync Error", "badge-err");
+          setMsg(`Firestore error: ${err.message}`, "err");
+        }
+      );
+    } catch (err) {
+      setBadge("Init Error", "badge-err");
+      setMsg(`Setup error: ${err.message}`, "err");
+    }
+
+    studyForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!db) return;
+
+      const date = dateInput.value;
+      const dsa = parseHrs(dsaInput.value);
+      const dm = parseHrs(dmInput.value);
+      const em = parseHrs(emInput.value);
+
+      if (!date) { setMsg("Pehle date chunein.", "err"); return; }
+      if ([dsa, dm, em].some((v) => Number.isNaN(v))) {
+        setMsg("Sirf 0 se 24 ke beech valid number dalein.", "err");
+        return;
+      }
+
+      saveBtn.disabled = true;
+      setMsg("Saving...");
+      try {
+        const docId = `${date}_${currentPerson}`;
+        await setDoc(doc(db, "study_logs", docId), {
+          date,
+          person: currentPerson,
+          dsa,
+          dm,
+          em,
+          updatedAt: Date.now()
+        });
+        formDirty = false;
+        setMsg(`Saved! (${fmtDate(date)} — ${currentPerson === "niraj" ? "Niraj" : "Satyansh"})`, "ok");
+      } catch (err) {
+        setMsg(`Save failed: ${err.message}`, "err");
+      } finally {
+        saveBtn.disabled = false;
+      }
+    });
+
+    deleteBtn.addEventListener("click", async () => {
+      if (!db) return;
+      const docId = `${dateInput.value}_${currentPerson}`;
+      if (!logs.has(docId)) return;
+      deleteBtn.disabled = true;
+      setMsg("Deleting...");
+      try {
+        await deleteDoc(doc(db, "study_logs", docId));
+        formDirty = false;
+        fillForm();
+        setMsg("Entry deleted.", "ok");
+      } catch (err) {
+        setMsg(`Delete failed: ${err.message}`, "err");
+      } finally {
+        deleteBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
